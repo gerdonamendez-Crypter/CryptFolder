@@ -1,8 +1,8 @@
-# DataVault（数据保险库）
+# CryptFolder（数据保险库）
 
 **文件与文件夹的流式认证加密工具 / Streaming authenticated encryption for files and folders.**
 
-DataVault 使用现代认证加密（AES-256-GCM / ChaCha20-Poly1305）和内存困难型密钥派生函数
+CryptFolder 使用现代认证加密（AES-256-GCM / ChaCha20-Poly1305）和内存困难型密钥派生函数
 scrypt 保护你的静态数据：备份、归档、文档、密钥、导出数据。它以恒定内存流式加密单个文件
 或整个目录树，对每个字节进行防篡改认证，只有一个运行时依赖（`cryptography`）。
 
@@ -17,11 +17,11 @@ scrypt 保护你的静态数据：备份、归档、文档、密钥、导出数�
 - **隐私元数据**：原始文件名与大小放在加密元数据块内，目录加密不会泄露文件清单。
 - **文件夹容器**：目录打包为 gzip tar 流边压缩边加密，全程零临时文件；解包拒绝
   `../` 路径穿越，绝不重建符号链接等特殊文件。
-- **无密钥完整性检查**：`datavault verify` 不需要密钥即可验证密文哈希与分块计数。
+- **无密钥完整性检查**：`CryptFolder verify` 不需要密钥即可验证密文哈希与分块计数。
 
 ## 它不是什么
 
-DataVault 与 age、GPG、VeraCrypt 同类，是**静态数据加密工具**。它不是可执行文件加壳器/
+CryptFolder 与 age、GPG、VeraCrypt 同类，是**静态数据加密工具**。它不是可执行文件加壳器/
 伪装器，不用于规避杀毒软件、EDR 或任何安全检测。请勿用它隐藏恶意代码。
 
 ---
@@ -30,34 +30,34 @@ DataVault 与 age、GPG、VeraCrypt 同类，是**静态数据加密工具**。�
 
 ```bash
 # 源码安装（Python 3.10+）
-git clone https://github.com/YOUR-USERNAME/DataVault
-cd DataVault
+git clone https://github.com/YOUR-USERNAME/CryptFolder
+cd CryptFolder
 pip install .
 
 # Docker
-docker build -t datavault .
-docker run --rm -v "$PWD:/data" datavault encrypt /data/secret.txt --password "..."
+docker build -t CryptFolder .
+docker run --rm -v "$PWD:/data" CryptFolder encrypt /data/secret.txt --password "..."
 ```
 
 ## 快速上手
 
 ```bash
 # 交互式输入密码（不会留在 shell 历史里）
-datavault encrypt backup.tar            # 生成 backup.tar.dvault
-datavault verify   backup.tar.dvault    # 完整性校验（无需密码）
-datavault info     backup.tar.dvault    # 查看算法、KDF 参数、分块数
-datavault decrypt  backup.tar.dvault    # 还原 backup.tar
+CryptFolder encrypt backup.tar            # 生成 backup.tar.dvault
+CryptFolder verify   backup.tar.dvault    # 完整性校验（无需密码）
+CryptFolder info     backup.tar.dvault    # 查看算法、KDF 参数、分块数
+CryptFolder decrypt  backup.tar.dvault    # 还原 backup.tar
 
 # 密钥文件工作流
-datavault keygen -o vault.key           # 32 字节随机密钥，权限 600
-datavault encrypt photos/ --keyfile vault.key
-datavault decrypt photos.dvault --keyfile vault.key -o restored-photos --overwrite
+CryptFolder keygen -o vault.key           # 32 字节随机密钥，权限 600
+CryptFolder encrypt photos/ --keyfile vault.key
+CryptFolder decrypt photos.dvault --keyfile vault.key -o restored-photos --overwrite
 
 # 常用选项
-datavault encrypt secret.txt --cipher chacha20poly1305 --chunk-size 1mib
-datavault encrypt secret.txt --kdf pbkdf2 --pbkdf2-iters 1000000
-datavault encrypt secret.txt --erase-source      # 加密成功后粉碎明文
-datavault shred old-dump.sql --yes               # 多次覆写后删除
+CryptFolder encrypt secret.txt --cipher chacha20poly1305 --chunk-size 1mib
+CryptFolder encrypt secret.txt --kdf pbkdf2 --pbkdf2-iters 1000000
+CryptFolder encrypt secret.txt --erase-source      # 加密成功后粉碎明文
+CryptFolder shred old-dump.sql --yes               # 多次覆写后删除
 ```
 
 ## 安全设计一览
