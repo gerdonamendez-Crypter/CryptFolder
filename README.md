@@ -3,7 +3,7 @@
 **Streaming authenticated encryption for files and folders.**
 **文件与文件夹的流式认证加密工具。**
 
-CryptFolder protects your data at rest with modern authenticated encryption (AES-256-GCM or
+CryptFolder protects your data at rest with [modern authenticated encryption](https://data-encoder.com/) (AES-256-GCM or
 ChaCha20-Poly1305) and a memory-hard key derivation function (scrypt). It encrypts single
 files or entire directory trees in constant memory, authenticates every byte against
 tampering, and ships as a single-dependency Python package with a clean CLI.
